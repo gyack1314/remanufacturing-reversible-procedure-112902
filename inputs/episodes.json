@@ -1,0 +1,94 @@
+{
+  "parts": {
+    "cover": "c3",
+    "bolt": "b8",
+    "clip": "p2",
+    "module": "m5",
+    "backup": "m6"
+  },
+  "targets": [
+    [
+      "compile",
+      "front",
+      "keepOriginal"
+    ],
+    [
+      "compile",
+      "deep",
+      "keepOriginal"
+    ],
+    [
+      "compile",
+      "deep",
+      "allowFresh"
+    ]
+  ],
+  "events": [
+    [
+      "open",
+      "cover"
+    ],
+    [
+      "open",
+      "tray"
+    ],
+    [
+      "move",
+      "module",
+      "bench2"
+    ],
+    [
+      "taken",
+      "bench2",
+      "m5"
+    ],
+    [
+      "cancel"
+    ],
+    [
+      "offer",
+      "bench2",
+      "m6"
+    ],
+    [
+      "lookup",
+      "tray"
+    ]
+  ],
+  "controls": {
+    "notYetTaken": [
+      [
+        "open",
+        "cover"
+      ],
+      [
+        "open",
+        "tray"
+      ],
+      [
+        "move",
+        "module",
+        "bench2"
+      ],
+      [
+        "cancel",
+        "allowFresh"
+      ]
+    ],
+    "independent": [
+      {
+        "id": "aux",
+        "part": "c4",
+        "heldBy": "b9",
+        "recoverable": true
+      }
+    ]
+  },
+  "stock": {
+    "deep": {
+      "clip": [
+        "p9"
+      ]
+    }
+  }
+}

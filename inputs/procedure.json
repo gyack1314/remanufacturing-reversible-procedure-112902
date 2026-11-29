@@ -1,0 +1,48 @@
+{
+  "structure": {
+    "cover": {
+      "opens": [
+        "tray"
+      ],
+      "heldBy": "bolt"
+    },
+    "tray": {
+      "opens": [
+        "module"
+      ],
+      "heldBy": "clip"
+    }
+  },
+  "stations": {
+    "front": {
+      "tools": [
+        "release:bolt",
+        "replace:bolt"
+      ]
+    },
+    "deep": {
+      "tools": [
+        "release:bolt",
+        "release:clip",
+        "replace:clip",
+        "replace:bolt"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "keepOriginal",
+      "requires": [
+        "same:bolt",
+        "same:clip"
+      ]
+    },
+    {
+      "id": "allowFresh",
+      "requires": [
+        "same:bolt",
+        "new:clip"
+      ]
+    }
+  ]
+}
