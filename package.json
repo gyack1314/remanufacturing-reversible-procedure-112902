@@ -3,10 +3,14 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "dpl": "./src/cli/index.mjs"
+  },
   "engines": {
     "node": "22.x"
   },
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "dpl": "node src/cli/index.mjs"
   }
 }

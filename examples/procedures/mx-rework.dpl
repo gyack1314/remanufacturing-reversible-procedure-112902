@@ -1,0 +1,57 @@
+# 再制造模块 MX 的拆解规程（拆解规程语言 .dpl）
+# 注释以 # 开头；bolt 可原样退回，clip 取下即耗尽
+fastener bolt reusable
+fastener clip consumable
+
+module MX {
+  part cover serial c3
+  part bolt serial b8
+  part clip serial p2
+  part module serial m5
+  # 模块本体禁止用备件替代（备件 m6 不得顶替）
+  noSubstitute module
+
+  # 节点：heldBy 声明固定关系，opens 声明打开后可触及的部位
+  node cover heldBy bolt opens tray
+  node tray heldBy clip opens module
+  # 末端部件节点：自身没有固定件
+  node module
+}
+
+# 外侧返修点：只能从外侧松开，没有 clip 工具
+station front {
+  tool release:bolt
+  tool replace:bolt
+}
+
+# 深工位：可逐层取出内托，库存中有新 clip 序号 p9
+station deep {
+  tool release:bolt
+  tool release:clip
+  tool replace:clip
+  tool replace:bolt
+}
+
+# 重新装配承诺：全部保留原件
+rule keepOriginal {
+  require same:bolt
+  require same:clip
+}
+
+# 重新装配承诺：螺栓用原件，卡扣允许换新
+rule allowFresh {
+  require same:bolt
+  require new:clip
+}
+
+# 深工位新件库存
+stock deep {
+  clip p9
+}
+
+# 独立分区：自带固定序号，可在整件暂存时独立恢复
+zone aux {
+  part c4
+  heldBy b9
+  recoverable
+}
